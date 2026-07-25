@@ -163,7 +163,7 @@ The model predicts the most suitable crop with confidence.
 
 🔗 GitHub: https://github.com/rambabu2026
 
-🔗 LinkedIn: https://l1nk.dev/r8eg13y
+🔗 LinkedIn: https://www.linkedin.com/in/rambabu-kumar-084b86343?utm_source=share_via&utm_content=profile&utm_medium=member_android
 
 ---
 
