@@ -1,0 +1,70 @@
+{% extends "base.html" %} {% block title %}Crop Recommendation{% endblock title
+%} {% block content %}
+<div class="container">
+  <h1>🌾 Crop Recommendation System</h1>
+
+  <form method="POST" class="form">
+    <input type="number" name="N" placeholder="Nitrogen" step="any" required />
+
+    <input
+      type="number"
+      name="P"
+      placeholder="Phosphorus"
+      step="any"
+      required
+    />
+
+    <input type="number" name="K" placeholder="Potassium" step="any" required />
+    <input
+      type="number"
+      name="temperature"
+      placeholder="Temperature (°C)"
+      step="any"
+      required
+    />
+    <input
+      type="number"
+      name="humidity"
+      placeholder="Humidity (%)"
+      step="any"
+      required
+    />
+    <input type="number" name="ph" placeholder="pH" step="any" required />
+    <input
+      type="number"
+      name="rainfall"
+      placeholder="Rainfall (mm)"
+      step="any"
+      required
+    />
+
+    <button type="submit">🌱 Predict Crop</button>
+  </form>
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %} {% if prediction %}
+
+  <div class="result">
+    <img
+      src="{{ url_for('static', filename='images/' + image) }}"
+      alt="{{ prediction }}"
+    />
+
+    <h2>🌾 Recommended Crop</h2>
+
+    <h1 class="crop-name">{{ prediction.title() }}</h1>
+
+    <h3 class="confidence">Confidence : {{ confidence }}%</h3>
+
+    <div class="crop-info">
+      <p>
+        <strong>{{ prediction.title() }}</strong> is the most suitable crop
+        according to the soil nutrients and weather conditions.
+      </p>
+    </div>
+    <footer>Made with ❤️ by Ram</footer>
+  </div>
+
+  {% endif %}
+</div>
+{% endblock content %}
